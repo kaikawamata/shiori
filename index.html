@@ -63,6 +63,7 @@
   @keyframes floatHeart{0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0}8%{opacity:.75}50%{transform:translateY(-55vh) translateX(14px) rotate(14deg)}100%{transform:translateY(-108vh) translateX(-8px) rotate(-10deg);opacity:0}}
   .event .photo{width:100%;height:180px;object-fit:cover;border-radius:14px;margin:10px 0 2px;display:block}
   .credits{font-size:10.5px;color:var(--muted);text-align:center;margin-top:6px;padding:0 12px}
+  .heart-pop{position:fixed;z-index:99;pointer-events:none;line-height:1;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -81,7 +82,6 @@
     <a href="#day-2026-12-26">12/26（土）</a>
   </nav>
 
-  <section id="warnings" aria-label="注意事項"></section>
   <div id="schedule"><p class="loading">しおりを読み込んでいます…</p></div>
 
 
@@ -106,13 +106,6 @@ Promise.resolve({ json: () => Promise.resolve({"events": [{"address": "福岡県
   .then(data => {
     document.getElementById('title').textContent = 'あめりちゃんとの初めてのクリスマス';
     if (data.trip.note) document.getElementById('trip-note').textContent = data.trip.note;
-
-    const warnBox = document.getElementById('warnings');
-    (data.warnings||[]).forEach((w,i) => {
-      const div = document.createElement('div'); div.className='warn';
-      div.innerHTML = '<strong>⚠ 注意 ' + (i+1) + '</strong>' + esc(w);
-      warnBox.appendChild(div);
-    });
 
     const schedule = document.getElementById('schedule'); schedule.innerHTML='';
     const byDate = {};
@@ -169,6 +162,31 @@ Promise.resolve({ json: () => Promise.resolve({"events": [{"address": "福岡県
   .catch(() => {
     document.getElementById('schedule').innerHTML = '<p class="error">しおりデータを読み込めませんでした。</p>';
   });
+
+// ボタンを押すたびにハートが弾ける
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.btn, .quicknav a');
+  if (!btn) return;
+  const colors = ['#ec6fa5','#f78fb8','#e0447c','#f9a8c9','#ff5d8f'];
+  for (let i = 0; i < 9; i++) {
+    const s = document.createElement('span');
+    s.className = 'heart-pop';
+    s.textContent = '♥';
+    const size = 12 + Math.random() * 16;
+    s.style.fontSize = size + 'px';
+    s.style.color = colors[i % colors.length];
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    document.body.appendChild(s);
+    const dx = (Math.random() - 0.5) * 140;
+    const dy = -(50 + Math.random() * 110);
+    const rot = (Math.random() - 0.5) * 70;
+    s.animate([
+      { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 1 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1.15) rotate(' + rot + 'deg)', opacity: 0 }
+    ], { duration: 750 + Math.random() * 550, easing: 'cubic-bezier(.17,.67,.35,1)' }).onfinish = () => s.remove();
+  }
+});
 </script>
 </body>
 </html>
