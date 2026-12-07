@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f9a8c9">
+<title>あめりちゃんとの初めてのクリスマス</title>
+<style>
+  :root{
+    --pink:#ec6fa5; --pink-dark:#d14d8b; --pink-soft:#fde7f1; --pink-bg:#fff5f9;
+    --cream:#fffafc; --card:#ffffff; --text:#4a2b3a; --muted:#a07a8c;
+    --line:#f6cddd; --warn-bg:#fff7e6; --warn-border:#f0d48a; --warn-text:#7a5a00;
+    --radius:20px; --shadow:0 4px 18px rgba(236,111,165,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;background:var(--pink-bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--pink-dark);text-decoration:none}
+  .hero{background:linear-gradient(160deg,#fbc2da 0%,#f78fb8 55%,#ec6fa5 100%);color:#fff;padding:30px 20px 26px;position:relative;overflow:hidden;text-align:center}
+  .hero::before{content:"✦  ✦  ✦";position:absolute;top:12px;left:0;right:0;color:rgba(255,255,255,.55);letter-spacing:14px;font-size:13px}
+  .hero .kicker{font-size:11px;letter-spacing:.22em;font-weight:700;margin:10px 0 6px;opacity:.95}
+  .hero h1{margin:0;font-size:27px;line-height:1.3;font-weight:800;text-shadow:0 2px 8px rgba(209,77,139,.35)}
+  .hero .dates{margin:8px 0 0;font-size:14px;font-weight:600}
+  .hero .note{margin:12px 0 0;display:inline-block;background:rgba(255,255,255,.28);border:1.5px solid rgba(255,255,255,.6);padding:4px 14px;border-radius:999px;font-size:12px;font-weight:700}
+  .wrap{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+  .quicknav{position:sticky;top:0;z-index:10;display:flex;gap:8px;padding:10px 0;background:var(--pink-bg)}
+  .quicknav a{flex:1;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--pink-dark);box-shadow:var(--shadow)}
+  .warn{background:var(--warn-bg);border:1.5px solid var(--warn-border);border-radius:var(--radius);padding:12px 14px;margin:0 0 10px;font-size:13.5px;color:var(--warn-text)}
+  .warn strong{display:block;margin-bottom:2px}
+  .day-head{display:flex;align-items:baseline;gap:10px;margin:24px 2px 6px}
+  .day-head h2{margin:0;font-size:18px;color:var(--pink-dark)}
+  .day-head .dow{font-size:13px;color:var(--pink);font-weight:800}
+  .day-head .line{flex:1;height:2px;background:linear-gradient(90deg,var(--pink),transparent);border-radius:2px;align-self:center}
+  .timeline{position:relative;padding-left:22px}
+  .timeline::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--line)}
+  .event{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin:12px 0;box-shadow:var(--shadow)}
+  .event::before{content:"";position:absolute;left:-23px;top:16px;width:16px;height:16px;font-size:11px;color:#fff;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--pink-bg)}
+  .event .time{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+  .event h3{margin:10px 0 4px;font-size:16px;line-height:1.4;color:var(--text)}
+  .event .place{font-size:13.5px}
+  .event .address{font-size:12.5px;color:var(--muted)}
+  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:var(--pink-soft);color:var(--pink-dark)}
+  .btn.primary{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .details{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:10px;display:grid;gap:7px}
+  .row{display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:13.5px}
+  .row dt{color:var(--muted);font-weight:700;font-size:12.5px;padding-top:1px}
+  .row dd{margin:0;word-break:break-word}
+  .ticket-alert{background:var(--pink-soft);border:1.5px solid var(--line);color:var(--pink-dark);border-radius:14px;padding:8px 10px;font-size:13px;margin-top:10px;font-weight:600}
+  .checklist{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-top:24px}
+  .checklist h2{margin:0 0 8px;font-size:16px;color:var(--pink-dark)}
+  .checklist ul{margin:0;padding-left:18px;font-size:13.5px}
+  .checklist li{margin:4px 0}
+  footer{margin-top:20px;text-align:center;font-size:11.5px;color:var(--muted);padding:0 10px}
+  .loading,.error{text-align:center;padding:40px 16px;color:var(--muted);font-size:14px}
+  .error{color:#b91c1c}
+  @media (min-width:560px){ .hero h1{font-size:31px} .row{grid-template-columns:110px 1fr} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker">SASEBO TRIP 2026 — CHRISTMAS</p>
+  <h1 id="title">あめりちゃんとの初めてのクリスマス</h1>
+  <p class="dates" id="trip-dates">2026年12月25日（金）〜 12月26日（土）</p>
+  <span class="note" id="trip-note">12/25は有給休暇</span>
+</header>
+
+<main class="wrap">
+  <nav class="quicknav" aria-label="日程ジャンプ">
+    <a href="#day-2026-12-25">12/25（金）</a>
+    <a href="#day-2026-12-26">12/26（土）</a>
+    <a href="#checklist">持ち物・確認</a>
+  </nav>
+
+  <section id="warnings" aria-label="注意事項"></section>
+  <div id="schedule"><p class="loading">しおりを読み込んでいます…</p></div>
+
+  <section class="checklist" id="checklist">
+    <h2>出発前チェック（忘れ物は現地で笑い話に）</h2>
+    <ul>
+      <li>ハウステンボス チケット — 購入済み ✓ 当日忘れずに持っていくこと</li>
+      <li>免許証（レンタカーを借りるときに必須）</li>
+      <li>ホテルへ遅延連絡の準備 — チェックインが20:00を過ぎそうなら <a href="tel:0956260800">0956-26-0800</a> へ</li>
+      <li>12/26 11:00 チェックアウト後〜20:00 返却までの過ごし方（未定）</li>
+      <li>帰りは返却が閉店時刻ちょうど（20:00）— 佐世保からの移動に余裕を</li>
+    </ul>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+// 表示する項目だけを絞る
+const LABELS = {
+  pickup:'貸出', return:'返却', season:'シーズン',
+  checkIn:'チェックイン', checkOut:'チェックアウト', room:'お部屋', note:'メモ'
+};
+const SHOW_KEYS = ['pickup','return','season','checkIn','checkOut','room','note'];
+const ICONS = { 'rental-car':'🚗', 'huis-ten-bosch':'🎄', 'hotel':'🏨', 'rental-return':'🔑' };
+const DOW = ['日','月','火','水','木','金','土'];
+function fmtTime(iso){ return iso.slice(11,16); }
+function mapsUrl(ev){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((ev.place||'') + ' ' + (ev.address||'')); }
+function esc(s){ const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; }
+Promise.resolve({ json: () => Promise.resolve({"events": [{"address": "福岡県福岡市中央区大名2-9-5", "date": "2026-12-25", "details": {"pickup": "2026-12-25 09:30 天神大名店", "return": "2026-12-26 20:00 天神大名店（店舗営業時間 8:00〜20:00、返却は閉店時刻ちょうど）"}, "end": "2026-12-26T20:00:00+09:00", "id": "rental-car", "place": "オリックスレンタカー 天神大名店", "start": "2026-12-25T09:30:00+09:00", "tel": "092-717-8020", "title": "レンタカー貸出（オリックスレンタカー 天神大名店）"}, {"address": "長崎県佐世保市ハウステンボス町1-1", "date": "2026-12-25", "details": {"season": "光の王国（クリスマスイルミネーション）期間中"}, "end": "2026-12-25T20:00:00+09:00", "id": "huis-ten-bosch", "place": "ハウステンボス", "start": "2026-12-25T12:00:00+09:00", "title": "ハウステンボス"}, {"address": "〒857-0069 長崎県佐世保市鵜渡越町510番地", "date": "2026-12-25", "details": {"checkIn": "2026-12-25 20:00（遅れる場合はホテルへ連絡が必要）", "checkOut": "2026-12-26 11:00まで", "room": "ツインルーム（禁煙）眺望指定なし ×1部屋"}, "end": "2026-12-26T11:00:00+09:00", "id": "hotel", "place": "弓張の丘ホテル", "start": "2026-12-25T20:00:00+09:00", "tel": "0956-26-0800", "title": "弓張の丘ホテル 宿泊"}, {"address": "福岡県福岡市中央区大名2-9-5", "date": "2026-12-26", "details": {"note": "返却期限は店舗の閉店時刻20:00ちょうど。遅れないよう注意"}, "end": "2026-12-26T20:00:00+09:00", "id": "rental-return", "place": "オリックスレンタカー 天神大名店", "start": "2026-12-26T20:00:00+09:00", "tel": "092-717-8020", "title": "レンタカー返却（オリックスレンタカー 天神大名店）"}], "source": "Google Calendar（2026-12-07時点）+ 本人の申告（ハウステンボス 12/25 12:00〜20:00）", "trip": {"dates": ["2026-12-25", "2026-12-26"], "note": "2026-12-25は有給休暇", "timezone": "Asia/Tokyo", "title": "佐世保旅行 2026"}, "warnings": ["12/25 ハウステンボス終了（20:00）とホテルのチェックイン予定（20:00）が同刻。ハウステンボス→弓張の丘ホテルは車で約20分のため、到着は20:20頃になる見込み。ホテルは「チェックインが遅れる場合は連絡」としているので、遅れる場合は 0956-26-0800 へ連絡を", "12/26の予定はホテルチェックアウト（11:00）以降、レンタカー返却（20:00）まで未定"]}) })
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById('title').textContent = 'あめりちゃんとの初めてのクリスマス';
+    if (data.trip.note) document.getElementById('trip-note').textContent = data.trip.note;
+
+    const warnBox = document.getElementById('warnings');
+    (data.warnings||[]).forEach((w,i) => {
+      const div = document.createElement('div'); div.className='warn';
+      div.innerHTML = '<strong>⚠ 注意 ' + (i+1) + '</strong>' + esc(w);
+      warnBox.appendChild(div);
+    });
+
+    const schedule = document.getElementById('schedule'); schedule.innerHTML='';
+    const byDate = {};
+    data.events.forEach(ev => { (byDate[ev.date] = byDate[ev.date]||[]).push(ev); });
+
+    Object.keys(byDate).sort().forEach(date => {
+      const d = new Date(date + 'T00:00:00+09:00');
+      const head = document.createElement('div'); head.className='day-head'; head.id='day-'+date;
+      head.innerHTML = '<h2>' + (d.getMonth()+1) + '月' + d.getDate() + '日</h2><span class="dow">（' + DOW[d.getDay()] + '）</span><span class="line"></span>';
+      schedule.appendChild(head);
+
+      const tl = document.createElement('div'); tl.className='timeline';
+      byDate[date].sort((a,b)=>a.start.localeCompare(b.start)).forEach(ev => {
+        const card = document.createElement('article'); card.className='event';
+        const sameDay = ev.start.slice(0,10) === ev.end.slice(0,10);
+        const timeLabel = fmtTime(ev.start) + ' 〜 ' + (sameDay ? fmtTime(ev.end) : '翌 ' + fmtTime(ev.end));
+        let html = '<span class="time">' + (ICONS[ev.id]||'📌') + ' ' + timeLabel + '</span>';
+        html += '<h3>' + esc(ev.title) + '</h3>';
+        const CAP = {'rental-car':'いざ出発。安全運転で、助手席は盛り上げ担当。','huis-ten-bosch':'本日のメインイベント。イルミネーションに負けないくらい楽しむ。','hotel':'丘の上のお宿。今夜はここでおやすみ。','rental-return':'ミッション最終章。閉店時刻ぴったりなので、遅刻厳禁。'};
+        if (CAP[ev.id]) html += '<div class="address" style="color:var(--pink-dark);font-weight:600">' + CAP[ev.id] + '</div>';
+        if (ev.place) html += '<div class="place">' + esc(ev.place) + '</div>';
+        if (ev.address) html += '<div class="address">' + esc(ev.address) + '</div>';
+
+        html += '<div class="actions">';
+        if (ev.address) html += '<a class="btn" target="_blank" rel="noopener" href="' + mapsUrl(ev) + '">🗺 地図で開く</a>';
+        if (ev.tel) html += '<a class="btn primary" href="tel:' + ev.tel.replace(/-/g,'') + '">📞 ' + esc(ev.tel) + '</a>';
+        html += '</div>';
+
+        if (ev.id === 'huis-ten-bosch') {
+          html += '<div class="ticket-alert">🎫 チケット購入済み ✓ あとは当日、忘れずに持っていくだけ</div>';
+        }
+
+        if (ev.details) {
+          const rows = SHOW_KEYS.filter(k => ev.details[k]);
+          if (rows.length) {
+            html += '<dl class="details">';
+            rows.forEach(k => {
+              html += '<div class="row"><dt>' + esc(LABELS[k]||k) + '</dt><dd>' + esc(ev.details[k]) + '</dd></div>';
+            });
+            html += '</dl>';
+          }
+        }
+        card.innerHTML = html;
+        tl.appendChild(card);
+      });
+      schedule.appendChild(tl);
+    });
+
+    document.getElementById('footer').textContent = '迷子と遅刻だけは回避しよう。あとは楽しんだもん勝ち。';
+  })
+  .catch(() => {
+    document.getElementById('schedule').innerHTML = '<p class="error">しおりデータを読み込めませんでした。</p>';
+  });
+</script>
+</body>
+</html>
